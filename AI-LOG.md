@@ -1,5 +1,13 @@
 # AI-LOG.md
 
+## 2026-11-29 — Commit and PR preparation
+
+- Tool: Codex (ChatGPT).
+- Asked for: Commit, push and open a pull request for the seminar audit and documentation changes.
+- Changed: Committed the ten related report, README, self-assessment draft, talk-link, planning, rubric, audit and slide-PDF files on `docs/seminar-rubric-evidence`. Corrected the audit's repository-state description after review.
+- Check: `git diff --check` passed for the committed changes; `pdfinfo` reports a 17-page, 960 × 540 pt slide PDF. A read-only code review found and prompted the repository-state correction. Direct GitHub push is unavailable because the local CLI token is invalid and outbound GitHub access is blocked; publication through the connected GitHub integration is being attempted.
+- Human review still needed: agree the self-assessment scores, verify talk timestamps/content, and complete the submission packaging checks listed in `docs/RUBRIC_AUDIT.md`.
+
 ## 2026-11-29 — Final rubric and slide consistency pass
 
 - Tool: Codex (ChatGPT).

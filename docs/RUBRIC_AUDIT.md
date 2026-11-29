@@ -85,7 +85,7 @@ The rerun's pinned range is entirely above the primary pinned range; the fresh-c
 
 | Requirement | Status | Evidence or remaining check |
 | --- | --- | --- |
-| Public repository | PASS, local changes unpublished | GitHub identifies `AWAD-K23/AWAD-Seminar` as public and `main` is at `c6ab4a09e8185a9d6e97febec83494cf2b559edc`, the same as local `HEAD`. This turn's uncommitted documentation and PDF changes are not on that branch. |
+| Public repository | PASS, this audit commit is unpublished | GitHub identifies `AWAD-K23/AWAD-Seminar` as public; `main` remains at `c6ab4a09e8185a9d6e97febec83494cf2b559edc`. The audit and documentation changes are committed locally on `docs/seminar-rubric-evidence` and are not yet on the remote branch. |
 | Report first-line repository link | PASS | [REPORT.md](../REPORT.md) first line. |
 | Report at most three pages | UNVERIFIED after final source citation | The prior version rendered as two A4 pages in Arial 9.5 pt with 14 mm margins. The current report is 1,256 words and adds one short Node.js source sentence; a final re-render could not be completed because headless Edge was denied access in this environment. Verify the current print/PDF output before packaging. |
 | README, scripts, raw results, report, slides, talk link and AI log present | PASS | Files exist in this working tree; [README](../README.md) identifies the paths. Recording accessibility is a separate check above. |

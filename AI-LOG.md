@@ -1,5 +1,41 @@
 # AI-LOG.md
 
+## 2026-11-29 — Final rubric and slide consistency pass
+
+- Tool: Codex (ChatGPT).
+- Asked for: Recheck the seminar against the current rubric, finish concrete documentation and slide gaps, and give a provisional evidence-based score without treating disclosed limitations as automatic deductions.
+- Kept: All four saved measurement sets and their per-set spreads. The local experiment was not rerun and no values were changed or excluded.
+- Changed: Added the official Node.js v26.12.1 release citation to `REPORT.md`; corrected the prior audit's unsupported criticism of the cited Keyv propagation wording; clarified the current slide status in `README.md` and the rubric audit. Updated the native Google Slides question to match the measured full-scenario metrics, replaced the inaccurate helper-version screenshots with editable exact-version examples, clarified the dynamic automated ports, removed the duplicate reproduction slide, and corrected page references. Exported the updated deck to `SLIDES.pdf`.
+- Check: Rechecked the live Classroom assignment, attached rubric, announcements, team topic registration, and local Sessions 6–8 course slide exports; recorded source coverage in `docs/RUBRIC_AUDIT.md`. Read back the live deck after edits. The exported PDF has 17 pages (cover plus 16 content slides); rendered the full deck as a contact sheet, inspected the research-question, exact-version example, and source-reference pages at full size, and extracted PDF text to confirm page numbering and replacement text. The official npm and Node release sources were checked during this audit; the local report was previously rendered to two A4 pages, and the added source line does not affect any measured result.
+- Rejected: Did not invent talk timestamps, claim to have watched the recording, assign a team-agreed final self-assessment, or push the local changes. The public GitHub `main` SHA matches local `HEAD`, so these current working-tree changes are not yet on the public branch.
+
+## 2026-11-29 — Traceability and source follow-up
+
+- Tool: Codex (ChatGPT).
+- Asked for: Correct the reproducibility interpretation, finish the number and source checks, resolve documentation inconsistencies and attempt a compatible Node environment.
+- Kept: All four result sets and their original per-set ranges; the user reported a successful fresh-clone run. No measurements were removed or fabricated.
+- Changed: Reclassified the out-of-range clone endpoints as an observed timing discrepancy, not a proven rubric violation. Added the clean-copy results to the report, corrected the canonical repository URL and outdated plan commands, and documented slide corrections and primary sources in the audit and README.
+- Check: Recomputed all four sets from individual run files, checked helper lifecycle messages and re-approval outputs, and visually inspected all PDF pages. Rendered the updated report as two A4 pages with 11 link annotations; other print settings can paginate differently. GitHub metadata identified the repository as public. The user-reported 7:55 recording and 3/3 participation were not independently watched.
+- Limitation: Node 24.11.0 and npm 11.21.1 were available locally; an alternate Node 22.22.0 was also below the setup's minimum. Downloading the official Node 26.12.1 checksum failed with a network connection refusal, and WSL enumeration was access denied. No new experiment was run. The slide PDF still has the port, helper-version range and Keyv wording noted in the README; it was not edited in this task. The recording was not independently viewed.
+- Rejected: No result was excluded, no range was widened, and no teammate's review or recording timestamp was invented.
+
+## 2026-11-29 — Rubric and measurement audit
+
+- Tool: Codex (ChatGPT).
+- Asked for: Audit the study against the current rubric, trace reported measurements to raw results, investigate timing variation, and fix verifiable gaps without expanding the experiment.
+- Kept: All recorded measurements and the disclosed limitations. The user reported a successful fresh-clone run and stated that the results are genuine.
+- Changed: Aligned the README and report question with the single simulated attack and modeled approval; corrected the README's stale talk status; identified the historical rubric and clarified the automated runner's dynamically selected ports.
+- Check: Recalculated valid-run counts, leaks, timing medians and ranges from all four saved result sets and checked the re-approval records. Compared npm and TanStack claims with official sources. A two-page report preview was rendered for inspection; it is not the final submission format. The existing logs do not record host load, so the cause of timing differences remains unknown.
+- Rejected: No run or result was removed or adjusted. The slide PDF, complete source-fact audit, final report rendering, recording and submission ZIP still need the checks described in the rubric audit. No fresh experiment was run in this task.
+
+## 2026-11-29 — Self-assessment evidence
+
+- Tool: Codex (ChatGPT).
+- Asked for: Complete the seminar self-assessment together, using evidence and recording timestamps and matching the submission ZIP name to the team's total.
+- Kept: The existing rubric criteria and evidence references; added links to relevant report sections, logs, slides and the recording.
+- Changed: Removed the stale statement that the slides and recording were unfinished. Recorded the user's report that they cloned the repository and successfully ran the scripts.
+- Rejected: No specific content was rejected in this task. Scores, recording timestamps and the ZIP total remain pending the team's input; Codex did not independently watch the recording or repeat the user's run.
+
 ## 2026-11-16 — Seminar README
 
 - Tool: Codex (ChatGPT).

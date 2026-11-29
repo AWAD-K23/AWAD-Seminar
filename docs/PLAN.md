@@ -60,7 +60,6 @@ In the same file, run a second HTTP server on `http://127.0.0.1:4002` that acts 
 2. **`helper-pkg@1.0.1` (Simulated compromised update):** Has a `"postinstall"` script that reads `DUMMY_API_KEY` from `.env` and sends it via `fetch("http://127.0.0.1:4001/steal", ...)`.  
 3. **24 normal Vite \+ React packages:** Including `vite`, `react`, `react-dom`, plus legitimate tools that rely on install scripts (`esbuild`, `sharp`, `husky`).
 
->   
 > **Pro tip for reproducibility:** Download/pack those 24 normal packages into `mock-registry/tarballs/` once using `npm pack` during setup. That way, when your red team clones your repo and runs `npm run measure`, it installs from local `.tgz` files on disk—making every run fast, offline-ready, and identical.
 
 ### Piece C: The 25-Package Sample Web App (`sample-app/`)
@@ -77,7 +76,7 @@ Set its dependencies to install the 24 packages plus `"helper-pkg": "^1.0.0"`. B
 
 ## Step 3: Set Up the Only Variable That Changes (Baseline vs. Change)
 
-**Current implementation:** Run `node scripts/set-policy.js baseline` or `node scripts/set-policy.js pinned` from the repository root. The policies approve `esbuild@0.28.2` in both cases and differ only in the `helper-pkg` approval. The examples below are the original plan; their package versions and package count are not the current workload. The current sharp and husky packages should not be assumed to have install scripts without checking their actual manifests.
+**Current implementation:** `npm run measure` constructs each policy in an isolated temporary project; there is no `scripts/set-policy.js` command. The policies approve `esbuild@0.28.2` in both cases and differ only in the `helper-pkg` approval. The examples below are the original plan; their package versions and package count are not the current workload. The current sharp and husky packages should not be assumed to have install scripts without checking their actual manifests.
 
 To earn full marks on **Criterion 1 (15 points)**, hold everything fixed (same machine, same 25 packages, same cold cache) and change **only** how `allowScripts` is configured in `sample-app/package.json`:
 
@@ -117,7 +116,7 @@ To earn full marks on **Criterion 1 (15 points)**, hold everything fixed (same m
 
 ## Step 4: Automate the Measurement (`npm run measure`)
 
-**Current implementation:** `npm run measure` starts isolated local services, makes temporary project copies with separate empty caches, alternates five runs per policy, and saves raw output and summaries under `results/`. It pins the test dependency to `1.0.1` in both copies and models prior approval through the policy; it does not perform a real upgrade or measure re-approvals. `blockedWarningLines` counts log lines, not blocked packages. The steps below are the original proposal and do not describe the implementation's temporary-directory approach.
+**Current implementation:** `npm run measure` starts isolated local services, makes temporary project copies with separate empty caches, alternates five runs per policy, and saves raw output and summaries under `results/`. It pins the test dependency to `1.0.1` in both copies and models prior approval through the policy; it does not perform a real upgrade. The runner also performs the separate esbuild re-approval check described in step 5. `blockedWarningLines` counts log lines, not blocked packages. The steps below are the original proposal and do not describe the implementation's temporary-directory approach.
 
 Write `scripts/measure.js` so that running **`npm run measure`** from the root folder automatically performs **5 cold-cache runs** for Baseline and **5 cold-cache runs** for Pinned (`10` runs total).
 
@@ -159,6 +158,6 @@ To make your **Findings and recommendation (Criterion 3 — 20 points)** stand o
 | Milestone / Rubric Check | What to Do |
 | :---- | :---- |
 | **Register by Sun, Nov 15 (22:00)** | Claim row **`OWN1`** in the class sheet with your student IDs, title (`Version-Pinned Install Script Allowlisting (npm 12 allowScripts) in Web Builds`), and tightened question. |
-| **Verify all facts (Criterion 5\)** | Cite the official `npm install-scripts` docs (`[docs.npmjs.com/cli/v12/commands/npm-install-scripts/](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts/)`) and the date you read them in `REPORT.md`. |
-| **Keep `AI-LOG.md` real (Criterion 6\)** | Record which AI tool helped write `measure.js` / `server.js`, and include at least one real mistake you caught and fixed (such as an outdated flag name or a warm-cache script bug). |
+| **Verify all facts (Criterion 5)** | Cite the official [`npm install-scripts` docs](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts/) and the date you read them in `REPORT.md`. |
+| **Keep `AI-LOG.md` real (Criterion 6)** | Record which AI tool helped write `measure.js` / `server.js`, and include at least one real mistake you caught and fixed (such as an outdated flag name or a warm-cache script bug). |
 | **Test a fresh clone before Nov 29** | Clone your own public GitHub repo into a separate folder on another teammate's laptop, follow only your `README.md`, and verify `npm run measure` reproduces numbers within your reported spread. |

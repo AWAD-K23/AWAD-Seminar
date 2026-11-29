@@ -1,4 +1,6 @@
-# SEMINAR — A measured look at something new · brief and rubric** 
+# SEMINAR — A measured look at something new · brief and rubric
+
+> Historical copy: the schedule and submission details below are outdated. Use the [current Classroom assignment](https://classroom.google.com/c/ODg2MTU1OTQ4NDc0/a/ODk4OTA4NDI0NTUx/details) and its attached brief for current requirements.
 
 **CSC13114 · CQ2023/3 · project teams of up to 3 · 7% of the course · 100 points** 
 

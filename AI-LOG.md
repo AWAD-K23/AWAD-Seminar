@@ -1,3 +1,11 @@
+## 2026-11-29 — Team-agreed score and audit reconciliation
+
+- Tool: Codex (ChatGPT).
+- Asked for: Resolve the current documentation TBDs and refine the open seminar PR using the team's unanimous decision to claim a 100/100 self-assessment.
+- Changed: Committed the six criterion scores, evidence and 100/100 team total in `SELF_ASSESSMENT_REPORT.md` (commit `c2a4986`). Reconciled `docs/RUBRIC_AUDIT.md` with the accessible 7:56 recording, caption timestamps, team confirmation of 3/3 presenters and figure readability, and the current remote PR branch. Replaced stale unpublished-branch and TBD-score statements.
+- Check: Re-fetched the committed audit from the PR branch and confirmed the corrected statuses and evidence. Recording captions show the opening question at 0:18, command/log at 5:46–6:20, results at 6:13–6:28 and 7:31, and recommendation at 7:39. The team confirms all three members presented and figures are readable; speaker identity and frame-by-frame readability were not independently verified.
+- Kept open: Final report page-count re-render, ZIP existence/content/name, Classroom submission/live-vote status, red-team issue status, and the registered-topic scope mismatch require packaging, Classroom, or team follow-through. The recording predates the latest PDF export, so compare it with the final packaged slides. No measurement was rerun and no result was changed. The 100/100 is the team-agreed self-assessment, not a claim about the lecturer-awarded grade.
+
 # AI-LOG.md
 
 ## 2026-11-29 — Commit and PR preparation

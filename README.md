@@ -2,13 +2,13 @@
 
 **Course:** CSC13114 - Advanced Web Development Seminar  
 **Team:** 23120131 - 23120135 - 23120143  
-**Status:** Measurement, esbuild re-approval checks, a report, and a fresh-clone reproduction are available. The talk remains to be completed.
+**Status:** Measurement, esbuild re-approval checks, a report, a fresh-clone reproduction, slides and a recorded-talk link are available.
 
 ## Research question
 
-*"In a 25-package React build, what percentage of simulated postinstall supply-chain attacks does npm 12’s version-pinned allowScripts block compared with unpinned allowlists, and how much build time (ms) and re-approvals (count) does it cost?"*
+*"In a React/Vite build, how many runs of one simulated postinstall attack leak a dummy token under name-only versus version-pinned npm 12 approvals, and what are the install-and-build times (ms) and re-approval command counts?"*
 
-The selected question describes the original planned workload. The current experiment tests one simulated attack, and its dependency count and modeled approval differ from that plan; see [REPORT.md](REPORT.md) for the exact scope and limits.
+The current experiment tests one simulated attack and models prior approvals; see [REPORT.md](REPORT.md) for the exact scope and limits.
 
 Some npm packages run scripts during installation. This project compares an approval for a package name with an approval for one specific version.
 
@@ -23,7 +23,7 @@ Clone into a directory whose path has no dot-prefixed components: the local regi
 After cloning, run one command from the repository:
 
 ```sh
-git clone https://github.com/longtoZ/AWAD-Seminar.git
+git clone https://github.com/AWAD-K23/AWAD-Seminar.git
 cd AWAD-Seminar
 node scripts/setup-and-measure.js
 ```
@@ -59,10 +59,10 @@ The repository keeps four result sets with different purposes:
 
 | Folder | Purpose |
 | --- | --- |
-| `measurement-Z1UmGj` | Primary results used in the report and slides |
-| `measurement-oJk235` | Reported rerun showing timing variation |
-| `measurement-AgO6hZ` | Fresh public-clone reproduction |
-| `measurement-fBa4yi` | Clean-copy test of the one-command setup |
+| [`measurement-Z1UmGj`](results/measurement-Z1UmGj/) | Primary results used in the report and slides |
+| [`measurement-oJk235`](results/measurement-oJk235/) | Reported rerun showing timing variation |
+| [`measurement-AgO6hZ`](results/measurement-AgO6hZ/) | Fresh public-clone reproduction |
+| [`measurement-fBa4yi`](results/measurement-fBa4yi/) | Clean-copy test of the one-command setup |
 
 New measurement folders are kept locally and ignored by Git. To publish a new result set, add an exception in `.gitignore` and cite it in the documentation. Keep the raw logs behind every reported number.
 
@@ -79,6 +79,10 @@ The helper fixture waits two seconds to simulate collecting a dummy token, then 
 A name-only approval lets the new helper version run its install script. With the older version pinned, npm blocks the new version's script. The runner checks the listener to count dummy leaks, and runs a production build after each install.
 
 The runner alternates the two policies. Each run has a fresh project and cache, and the recorded results include npm output, lockfiles, and install-and-build duration.
+
+The automated runner selects available local ports for its registry and listener. The fixed ports 4002 and 4001 shown in the slides apply to the standalone manual server, not the automated runner.
+
+**Slide facts:** The Keyv / Cacheable incident source reports compromised packages republished into other packages. The slide deck uses the exact helper version configured by the runner, clarifies that automated-runner ports are selected dynamically, labels measured time as the full scenario, and has had its duplicate reproduction slide removed.
 
 ### Esbuild re-approval
 

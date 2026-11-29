@@ -1,1 +1,3 @@
-Youtube URL: https://youtu.be/cJYEUEtXlMw
+# Recorded talk
+
+[YouTube video](https://youtu.be/cJYEUEtXlMw)

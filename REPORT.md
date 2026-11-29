@@ -1,14 +1,14 @@
-https://github.com/longtoZ/AWAD-Seminar
+https://github.com/AWAD-K23/AWAD-Seminar
 
 # Defeating npm Supply-Chain Attacks: Version-Pinned allowScripts in Web Builds
 
 ## Research question
 
-*"In a 25-package React build, what percentage of simulated postinstall supply-chain attacks does npm 12’s version-pinned allowScripts block compared with unpinned allowlists, and how much build time (ms) and re-approvals (count) does it cost?"*
+*"In a React/Vite build, how many runs of one simulated postinstall attack leak a dummy token under name-only versus version-pinned npm 12 approvals, and what are the install-and-build times (ms) and re-approval command counts?"*
 
-**Scope of the evidence:** The selected question describes a 25-package build and simulated attacks. The implemented workload does not establish that exact package count and tests one attack repeated five times. It models prior approvals rather than performing real upgrades; consequently, the findings answer only that narrower case.
+**Scope of the evidence:** This study tests one attack repeated five times per policy. It models prior approvals rather than performing real upgrades; the results describe that specific scenario.
 
-**Headline:** In both recorded measurement sets, the name-only policy allowed a dummy-token leak in **5/5 runs**; the version-pinned policy allowed **0/5**. This is one simulated attack repeated, not five different attacks.
+**Headline:** In each of the four recorded measurement sets, the name-only policy allowed a dummy-token leak in **5/5 runs**; the version-pinned policy allowed **0/5**. This is one simulated attack repeated, not five different attacks.
 
 ## Setup and comparison
 
@@ -34,7 +34,7 @@ https://github.com/longtoZ/AWAD-Seminar
 
 ## Results
 
-The primary [summary](results/measurement-Z1UmGj/summary.json) and individual `baseline-run-*.json` and `pinned-run-*.json` files contain the underlying outputs. Ranges are minimum–maximum across five runs.
+The primary [summary](results/measurement-Z1UmGj/summary.json) and individual `baseline-run-*.json` and `pinned-run-*.json` files in the [results folder](results/measurement-Z1UmGj/) contain the underlying outputs. Ranges are minimum–maximum across five runs.
 
 | Metric | Name-only | Version-pinned |
 | --- | ---: | ---: |
@@ -56,7 +56,7 @@ A [later run](results/measurement-oJk235/summary.json) in the existing workspace
 | Install and build, median | 9,951.40 ms | 6,976.20 ms |
 | Install and build, range | 8,983.53–14,051.08 ms | 6,696.84–8,078.00 ms |
 
-The timing ranges differed from the first set. The cause was not measured; host load and execution environment may affect elapsed time.
+The timing ranges differed from the first set. The saved records identify the Node and npm versions and platform, but do not record host load or resource contention. The cause cannot be determined from these logs; host load and execution environment may affect elapsed time.
 
 ### Fresh-clone reproduction
 
@@ -64,6 +64,7 @@ The timing ranges differed from the first set. The cause was not measured; host 
 - The [fresh-clone logs](results/measurement-AgO6hZ/summary.json) record 5/5 valid runs per policy, the same 5/5 versus 0/5 leak counts, and the same 0 versus 1 approval-command outcomes.
 - Name-only install-and-build time: median 7,753.24 ms, range 7,537.33–8,258.35 ms. Pinned: median 5,396.30 ms, range 4,904.10–5,985.05 ms. Both medians fall within the original ranges; the pinned range extends beyond the original range.
 - The first attempt used a dot-prefixed clone directory and failed because the local registry did not serve archives from that path. Moving the clone to a normal directory allowed the same measurement to complete. This is a same-machine check, not an independent machine test.
+- The separate [clean-copy setup check](results/measurement-fBa4yi/summary.json) also had 5/5 valid runs per policy and 5/5 versus 0/5 leaks. Name-only: median 8,614.08 ms, range 7,676.88–10,550.29 ms; pinned: median 5,745.24 ms, range 5,259.52–7,790.92 ms. This was another same-machine check, with the same 0 versus 1 approval-command results.
 
 ### Esbuild re-approval check
 
@@ -84,7 +85,7 @@ This separate check used one run per policy. It modeled an existing name-only ap
 - **When to use it:** Consider version-pinned approvals when the team can review changed dependency scripts. The old pin prevented automatic execution of the changed helper version in this test.
 - **Cost and when not to use it:** Updated scripts can need another approval. Teams that cannot review frequent dependency updates should account for pending scripts and potential workflow interruptions before adopting this policy. The test does not measure human review time.
 - **Security boundary:** Approval is a review decision, not proof that a script is safe. The result covers one synthetic helper attack, not all supply-chain attacks.
-- **Generalisability:** One workload and Windows machine were tested. Other packages, operating systems, hardware and host load may change behavior and timing. The two recorded timing sets already show variability beyond the original ranges.
+- **Generalisability:** One workload and Windows machine were tested. Other packages, operating systems, hardware and host load may change behavior and timing. The recorded timing sets show variability beyond the original ranges.
 - **Unmeasured:** Actual upgrades, other attack vectors, production workloads and independent outbound-network isolation. Lockfile URL checks alone do not establish network isolation.
 
 ## Sources
@@ -94,5 +95,9 @@ Official sources accessed **2026-11-20**:
 - [npm install-scripts documentation](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts/) — approval commands, pinned and name-only entries, and pending scripts.
 - [npm install documentation](https://docs.npmjs.com/cli/v12/commands/npm-install/) — install-script policy and overrides.
 - [npm 12.2.2 release notes](https://github.com/npm/cli/releases/tag/v12.2.2) — the tested npm release.
+
+The [npm 12.2.2 install-scripts documentation](https://github.com/npm/cli/blob/v12.2.2/docs/lib/content/commands/npm-install-scripts.md) was also checked on **2026-11-29** for default blocking and pinned versus name-only approvals.
+
+The runtime release is documented in the [official Node.js v26.12.1 release notes](https://nodejs.org/en/blog/release/v26.12.1/) (released 2026-10-21; checked 2026-11-29). The specific runtime used in each recorded run is independently recorded in the raw logs.
 
 Tool and package versions in the setup are observations from the saved logs and project manifests, not claims about current releases.
